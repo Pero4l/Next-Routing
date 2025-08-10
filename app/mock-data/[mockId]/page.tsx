@@ -1,7 +1,11 @@
 
 import React from 'react'
 
-
+type PageProps = {
+  params: {
+    mockId: string
+  }
+}
 
 const mockData = [
   { id: 1, name: "Mock 1", description: "This is mock data 1" },
@@ -10,11 +14,7 @@ const mockData = [
   { id: 4, name: "Mock 4", description: "This is mock data 4" }
 ]
 
-type PageProps = {
-  params: {
-    mockId: string
-  }
-}
+
 
 const Page = ({ params }: PageProps) => {
   const id = Number(params.mockId)

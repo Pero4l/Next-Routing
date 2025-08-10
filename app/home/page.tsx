@@ -21,7 +21,7 @@ const Page = () => {
             <li>FAQ</li>
         </ul>
 
-        <div>
+        <div className='flex gap-3'>
             <button className='bg-blue-700 text-white p-1 px-4 rounded-md' onClick={() => router.push('/step1')}>Get Started</button>
             <ThemeToggle/>
         </div>

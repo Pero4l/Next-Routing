@@ -2,23 +2,31 @@
 import Link from 'next/link'
 import { useGetAllPostsQuery } from '@/hooks/use-getAllPost.query'
 import { useTheme } from 'next-themes'
-import { Post } from '@/types/display'
+import { Post } from '@/types/post'
+
+
+
 
 const AllPost = () => {
+
+
   const { theme } = useTheme()
   const { data, isLoading, error } = useGetAllPostsQuery()
 
-  if (isLoading) return <p className='text-center'>Loading...</p>
+  if (isLoading) return <p className='text-center font-bold text-5xl pt-44'>Loading...</p>
   if (error) return <p>Something went wrong.</p>
 
   const allData = data.slice(0, 12)
+
+  console.log(allData);
+  
 
   return (
     <div>
       <h1 className='text-5xl text-center pt-44 font-semibold'>All post</h1>
       <div className='grid grid-cols-3 gap-10 px-32 pt-20'>
         {allData?.map((post: Post, index: number) => (
-          <Link href={`/get-all-post/${post.id}`} key={post.id}>
+          <Link href={`/posts/${post.id}`} key={post.id}>
             <div
             key={post.id || index}
             className={`w-fit h-fit p-10 ${theme === 'dark' ? 'bg-gray-900 text-white h-fit' : 'bg-gray-200 h-fit text-black'}`}

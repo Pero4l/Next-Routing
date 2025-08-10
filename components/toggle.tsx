@@ -5,19 +5,19 @@ import { useEffect, useState } from 'react'
 
 export default function ThemeToggle() {
   const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
 
-  // Ensure component is mounted to avoid hydration mismatch
+ 
   useEffect(() => {
-    setMounted(true)
+    setIsLoading(true)
   }, [])
 
-  if (!mounted) return null
+  if (!isLoading) return <p>Loading......</p>
 
   return (
     <button
       onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-      className="p-2 rounded border border-gray-300 dark:border-gray-600"
+      className="p-1 px-3 rounded border border-gray-300 dark:border-gray-600"
     >
       {theme === 'dark' ? 'Light ☀️' : 'Dark 🌙'}
     </button>

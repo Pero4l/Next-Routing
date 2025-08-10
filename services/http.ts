@@ -1,3 +1,4 @@
+import { error } from "console";
 import endPoints from "./endPoints";
 import axios from "axios";
 
@@ -14,7 +15,7 @@ const AxiosInstance = axios.create({
 
   class BaseURL{
     
-    httpGetAllPost = async (limit?: number, byId?: number) =>{
+    httpGetAllPost = async (limit?: number, byId?: number) => {
         try{
             const response = await AxiosInstance.get(endPoints.allPost);
             return response.data
@@ -23,8 +24,16 @@ const AxiosInstance = axios.create({
       }
     }
 
-
-    
+   
+    httpGetPostById = async (id?: string) => {
+      try{
+        const response = await AxiosInstance.get(`${endPoints.getPostById}/${id}`)
+        return response.data
+      } catch (error: any){
+        throw new Error(error.response?.data?.message || "Post ID not found")
+      }
+        
+    } 
     
     
 
